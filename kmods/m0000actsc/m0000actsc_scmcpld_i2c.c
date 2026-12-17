@@ -22,7 +22,7 @@
 #define FBSCM_SYS_LED_CTRL_5 0x44
 
 //Leds controller resister values
-#define FBSCM_CTL_LED_AMBER		0x06
+#define FBSCM_CTL_LED_AMBER		0x04
 #define FBSCM_CTL_LED_GRN		0x05
 #define FBSCM_CTL_LED_BLUE		0x03
 #define FBSCM_CTL_LED_OFF		0x07
