@@ -12,7 +12,7 @@
 #include "fbcpld-cdev.h"
 #include "../fboss_iob_led_trigger.h"
 
-#define DRIVER_NAME	"m4061actl_scmcpld"
+#define DRIVER_NAME	"m0000actsc_scmcpld"
 
 // Led controller resister address
 #define FBSCM_SYS_LED_CTRL_1 0x40
@@ -240,11 +240,11 @@ static int front_panel_leds_init(struct fbscm_ctl_leds_data *leddata)
 	return 0;
 }
 
-static const struct i2c_device_id m4061actl_scmcpld_id[] = {
+static const struct i2c_device_id m0000actsc_scmcpld_id[] = {
 	{ DRIVER_NAME, 0 },
 	{ },
 };
-MODULE_DEVICE_TABLE(i2c, m4061actl_scmcpld_id);
+MODULE_DEVICE_TABLE(i2c, m0000actsc_scmcpld_id);
 
 static int scmcpld_probe(struct i2c_client *client)
 {
@@ -301,18 +301,18 @@ static void scmcpld_remove(struct i2c_client *client)
 	mutex_destroy(&data->idd_lock);
 }
 
-static struct i2c_driver m4061actl_scmcpld_driver = {
+static struct i2c_driver m0000actsc_scmcpld_driver = {
 	.class = I2C_CLASS_HWMON,
 	.driver = {
 		.name = DRIVER_NAME,
 	},
 	.probe = scmcpld_probe,
 	.remove = scmcpld_remove,
-	.id_table = m4061actl_scmcpld_id,
+	.id_table = m0000actsc_scmcpld_id,
 };
-module_i2c_driver(m4061actl_scmcpld_driver);
+module_i2c_driver(m0000actsc_scmcpld_driver);
 
 MODULE_AUTHOR("Willy Liu <willy_liug@accton.com>");
-MODULE_DESCRIPTION("Meta FBOSS m4061actl SCM CPLD Driver");
+MODULE_DESCRIPTION("Meta FBOSS m0000actsc SCM CPLD Driver");
 MODULE_LICENSE("GPL");
 MODULE_VERSION(BSP_VERSION);
